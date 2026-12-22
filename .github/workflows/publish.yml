@@ -1,0 +1,43 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', 'tools/**', 'tests/**', '.github/**']
+  workflow_dispatch:
+concurrency: main
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/plugins.py check
+      - run: tests/run-unit.sh
+      - uses: ./.github/actions/zotero-setup
+      - name: Newest Zotero
+        run: python3 tests/zotero/run.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Zotero 10
+        if: always()
+        run: python3 tests/zotero/run.py 10.0.10 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results
+          path: test-results/
+  release:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: tools/release.sh
+      - run: python3 tools/plugins.py feed
+      - run: tools/commit-site.sh "Update the feed and download page"

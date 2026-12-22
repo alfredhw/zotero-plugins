@@ -1,0 +1,21 @@
+<vbox id="zotero-concordance-prefs" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml">
+    <groupbox>
+        <label><html:h2>Reading your items</html:h2></label>
+        <description>Changes apply the next time a concordance is opened or reloaded. Nothing leaves your computer.</description>
+        <hbox align="center">
+            <label value="Read at most this many items at once:"/>
+            <html:input type="number" min="1" max="20000" preference="extensions.zotero-concordance.maxItems" style="width: 6em"/>
+        </hbox>
+        <checkbox preference="extensions.zotero-concordance.onePerItem" label="Use one file per item, so a PDF and its web snapshot aren’t counted twice"/>
+        <checkbox preference="extensions.zotero-concordance.reindexPartial" label="Read long PDFs in full first, if Zotero has only read part of them"/>
+    </groupbox>
+    <groupbox>
+        <label><html:h2>Leave out of the text</html:h2></label>
+        <checkbox preference="extensions.zotero-concordance.clean.jstor" label="JSTOR cover pages and download notices"/>
+        <checkbox preference="extensions.zotero-concordance.clean.runningHeaders" label="Running headers and footers"/>
+        <checkbox preference="extensions.zotero-concordance.clean.pageNumbers" label="Lines that hold only a page number"/>
+        <checkbox preference="extensions.zotero-concordance.clean.dehyphenate" label="Hyphens that split a word across two lines"/>
+        <checkbox preference="extensions.zotero-concordance.clean.ligatures" label="Joined letters such as ﬁ and ﬂ (replaced with separate letters)"/>
+        <checkbox preference="extensions.zotero-concordance.clean.references" label="The reference list at the end (turn this off to search references too)"/>
+    </groupbox>
+</vbox>

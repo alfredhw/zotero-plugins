@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero Timeline",
+  "version": "2.1.1",
+  "description": "Interactive timeline of your Zotero items, in its own tab or docked under the items list",
+  "author": "Alfred Wallace",
+  "applications": {
+    "zotero": {
+      "id": "zotero-timeline@alfredhw.com",
+      "update_url": "https://raw.githubusercontent.com/alfredhw/zotero-plugins/main/updates.json",
+      "strict_min_version": "9.999",
+      "strict_max_version": "11.*"
+    }
+  },
+  "homepage_url": "https://github.com/alfredhw/zotero-plugins/tree/main/plugins/zotero-timeline"
+}

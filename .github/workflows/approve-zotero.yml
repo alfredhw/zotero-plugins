@@ -1,0 +1,19 @@
+name: Approve the newest Zotero
+on:
+  workflow_dispatch:
+concurrency: main
+permissions:
+  contents: write
+  issues: write
+  pages: write
+jobs:
+  approve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/zotero-setup
+      - run: python3 tools/check_zotero.py --approve
+      - run: tools/commit-site.sh "Mark the newest Zotero as supported"

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Data & Code Finder",
+  "version": "0.2.2",
+  "description": "Finds the datasets and code behind your Zotero items, with the evidence for each link",
+  "author": "Alfred Wallace",
+  "homepage_url": "https://github.com/alfredhw/zotero-plugins/tree/main/plugins/data-code-finder",
+  "icons": {
+    "48": "icons/data-code-48.svg",
+    "96": "icons/data-code-48.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "data-code-finder@alfredhw.github.io",
+      "update_url": "https://raw.githubusercontent.com/alfredhw/zotero-plugins/main/updates.json",
+      "strict_min_version": "9.999",
+      "strict_max_version": "11.*"
+    }
+  }
+}

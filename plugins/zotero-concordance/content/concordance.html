@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Concordance</title>
+	<link rel="stylesheet" href="concordance.css">
+</head>
+<body>
+	<div id="toolbar">
+		<div class="tb-group">
+			<span id="source-chip" class="chip" title="What this concordance is reading"></span>
+			<span id="corpus-stats" class="muted"></span>
+			<button id="retarget-btn" class="link-btn host-only" title="Read the items now shown in the library instead">Switch to items in library</button>
+			<button id="reload-btn" class="link-btn host-only" title="Read the same items again">Reload</button>
+		</div>
+		<div class="tb-spacer"></div>
+		<form id="search-form" class="tb-group" autocomplete="off">
+			<input type="search" id="search-box" placeholder="Search: river, flood plain, econom*   ( / )" spellcheck="false">
+			<button type="submit" id="search-btn" class="primary">Search</button>
+			<div class="dropdown" id="options-dropdown">
+				<button type="button" class="dd-btn">Options</button>
+				<div class="dd-panel">
+					<label class="opt"><input type="checkbox" id="opt-case"> Match case</label>
+					<label class="opt">Context
+						<select id="opt-width">
+							<option value="40">Short</option>
+							<option value="60">Medium</option>
+							<option value="100">Long</option>
+						</select>
+					</label>
+					<div class="opt-help">
+						<b>river</b> the word, any case<br>
+						<b>river*</b> words that start with "river"<br>
+						<b>flood plain</b> the phrase<br>
+						<b>river, mill</b> two searches, compared<br>
+						<b>/rive[rn]s?/</b> a regular expression
+					</div>
+				</div>
+			</div>
+			<div class="dropdown" id="export-dropdown">
+				<button type="button" class="dd-btn" id="export-btn" disabled>Export</button>
+				<div class="dd-panel dd-menu">
+					<button type="button" data-export="csv">Lines as CSV (all hits)</button>
+					<button type="button" data-export="svg">Chart as SVG</button>
+				</div>
+			</div>
+		</form>
+	</div>
+
+	<div id="notice-bar" hidden></div>
+
+	<div id="loading" hidden>
+		<div id="loading-text">Reading text…</div>
+		<div class="progress"><div id="loading-bar"></div></div>
+		<div id="loading-detail" class="muted"></div>
+	</div>
+
+	<div id="overview" hidden>
+		<h2>Frequent words in <span id="overview-count"></span></h2>
+		<p class="muted">Click a word to search for it, or type in the search box. Separate searches with commas to compare them over time.</p>
+		<div id="top-words"></div>
+		<div id="skipped" hidden>
+			<button id="skipped-toggle" class="link-btn"></button>
+			<ul id="skipped-list" hidden></ul>
+		</div>
+	</div>
+
+	<div id="results" hidden>
+		<section id="chart-panel">
+			<div class="panel-head">
+				<span class="panel-title">Over time</span>
+				<div id="legend"></div>
+				<div class="tb-spacer"></div>
+				<label class="tb-label">Show
+					<select id="measure">
+						<option value="per10k">Per 10,000 words</option>
+						<option value="count">Number of hits</option>
+						<option value="docs">% of documents</option>
+					</select>
+				</label>
+				<label class="tb-label">Group
+					<select id="bucket">
+						<option value="auto">Automatic</option>
+						<option value="1">By year</option>
+						<option value="5">5 years</option>
+						<option value="10">Decade</option>
+						<option value="25">25 years</option>
+						<option value="50">50 years</option>
+					</select>
+				</label>
+			</div>
+			<div id="chart"></div>
+			<div id="chart-foot" class="muted"></div>
+		</section>
+		<div id="forms" hidden></div>
+		<div id="split">
+			<section id="kwic-panel">
+				<div class="panel-head">
+					<span id="kwic-summary" class="panel-title"></span>
+					<span id="filter-chips"></span>
+					<div class="tb-spacer"></div>
+					<label class="tb-label">Sort
+						<select id="sort">
+							<option value="doc">By document date</option>
+							<option value="left">By word before</option>
+							<option value="right">By word after</option>
+							<option value="match">By matched word</option>
+						</select>
+					</label>
+				</div>
+				<div id="kwic-list" tabindex="0"></div>
+				<button id="more-btn" class="link-btn" hidden></button>
+			</section>
+			<aside id="docs-panel">
+				<div class="panel-head"><span class="panel-title">Documents</span></div>
+				<div id="docs-list"></div>
+			</aside>
+		</div>
+	</div>
+
+	<div id="empty-state" hidden></div>
+
+	<script src="engine.js"></script>
+	<script src="concordance.js"></script>
+</body>
+</html>

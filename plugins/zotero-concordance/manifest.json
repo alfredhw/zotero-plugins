@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero Concordance",
+  "version": "1.1.0",
+  "description": "Keyword-in-context concordance and words-over-time chart for the full text of your Zotero items",
+  "author": "Alfred Wallace",
+  "icons": {
+    "48": "icon.png",
+    "96": "icon@2x.png"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zotero-concordance@alfredhw.com",
+      "update_url": "https://raw.githubusercontent.com/alfredhw/zotero-plugins/main/updates.json",
+      "strict_min_version": "9.999",
+      "strict_max_version": "11.*"
+    }
+  },
+  "homepage_url": "https://github.com/alfredhw/zotero-plugins/tree/main/plugins/zotero-concordance"
+}

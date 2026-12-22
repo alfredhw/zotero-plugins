@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Timeline</title>
+	<!--ZT:STYLES-->
+	<link rel="stylesheet" href="vendor/vis-timeline-graph2d.min.css">
+	<link rel="stylesheet" href="timeline.css">
+	<!--/ZT:STYLES-->
+</head>
+<body>
+	<div id="toolbar">
+		<div class="tb-group">
+			<span id="source-chip" class="chip" title="What this timeline is showing"></span>
+			<button id="follow-btn" class="link-btn" hidden>Follow library view</button>
+			<span id="item-count" class="muted"></span>
+		</div>
+		<div class="tb-spacer"></div>
+		<div class="tb-group">
+			<input type="search" id="search-box" placeholder="Filter… (/)" autocomplete="off">
+			<label class="tb-label">Date
+				<select id="date-source" title="Which date places items on the timeline">
+					<option value="published">Published</option>
+					<option value="original">Original</option>
+					<option value="added">Added to Zotero</option>
+				</select>
+			</label>
+			<label class="tb-label">Label
+				<select id="display-mode">
+					<option value="author-title">Author, Title</option>
+					<option value="title-author">Title (Author)</option>
+					<option value="title">Title</option>
+					<option value="author-year">Author Year</option>
+				</select>
+			</label>
+			<label class="tb-label">Color
+				<select id="color-mode">
+					<option value="author">First author</option>
+					<option value="itemType">Item type</option>
+					<option value="period">Decade / century</option>
+					<option value="none">None</option>
+				</select>
+			</label>
+			<div class="dropdown" id="tag-dropdown">
+				<button id="tag-btn" class="dd-btn">Tags</button>
+				<div class="dd-panel" id="tag-panel">
+					<input type="search" id="tag-search" placeholder="Find tag…" autocomplete="off">
+					<div id="tag-list"></div>
+				</div>
+			</div>
+			<button id="fit-btn" title="Fit all (F)">Fit</button>
+			<div class="dropdown" id="export-dropdown">
+				<button id="export-btn" class="dd-btn">Export</button>
+				<div class="dd-panel dd-menu" id="export-panel">
+					<button data-export="svg">SVG (current view)</button>
+					<button data-export="png">PNG (current view)</button>
+					<button data-export="html" class="host-only">Standalone HTML page</button>
+				</div>
+			</div>
+			<button id="dock-btn" class="host-only"></button>
+		</div>
+	</div>
+	<div id="filter-bar" hidden>
+		<span id="filter-text"></span>
+		<span id="tag-chips"></span>
+		<button id="clear-filter" class="link-btn">Clear</button>
+	</div>
+	<div id="notice-bar" hidden></div>
+	<div id="main">
+		<div id="timeline"></div>
+		<aside id="details" hidden>
+			<button id="details-close" class="icon-btn" title="Close (Esc)">×</button>
+			<div id="details-body"></div>
+		</aside>
+	</div>
+	<div id="undated" hidden>
+		<button id="undated-toggle" class="link-btn"></button>
+		<ul id="undated-list" hidden></ul>
+	</div>
+	<div id="empty-state" hidden></div>
+	<div id="ctx-menu" hidden>
+		<button data-action="show">Show in Library</button>
+		<button data-action="open">Open PDF / Link</button>
+		<button data-action="tag">Add Tag…</button>
+	</div>
+	<!--ZT:SCRIPTS-->
+	<script src="vendor/vis-timeline-graph2d.min.js"></script>
+	<script src="timeline.js"></script>
+	<!--/ZT:SCRIPTS-->
+</body>
+</html>

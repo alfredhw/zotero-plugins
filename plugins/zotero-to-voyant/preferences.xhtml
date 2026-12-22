@@ -1,0 +1,46 @@
+<vbox id="zotero-to-voyant-prefs" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml">
+    <groupbox>
+        <label><html:h2>Where the text goes</html:h2></label>
+        <description>Sending items uploads their text to the Voyant server below. voyant-tools.org is public and run by other people, and anyone who has the link to your corpus can open it. To keep texts on your own computer, install VoyantServer and enter its address here, usually http://127.0.0.1:8888/</description>
+        <hbox align="center">
+            <label value="Voyant server:"/>
+            <html:input type="text" preference="extensions.zotero-to-voyant.voyantUrl" style="width: 24em"/>
+        </hbox>
+        <checkbox preference="extensions.zotero-to-voyant.confirmUpload" label="Ask before uploading to a server on another computer"/>
+    </groupbox>
+    <groupbox>
+        <label><html:h2>What to send</html:h2></label>
+        <hbox align="center">
+            <label value="Send:"/>
+            <menulist native="true" preference="extensions.zotero-to-voyant.sendMode">
+                <menupopup>
+                    <menuitem value="text" label="The text only, cleaned up"/>
+                    <menuitem value="files" label="The original files"/>
+                </menupopup>
+            </menulist>
+        </hbox>
+        <hbox align="center">
+            <label value="Order documents by:"/>
+            <menulist native="true" preference="extensions.zotero-to-voyant.sortBy">
+                <menupopup>
+                    <menuitem value="pubDate" label="Date of publication"/>
+                    <menuitem value="title" label="Title"/>
+                    <menuitem value="author" label="Author"/>
+                    <menuitem value="none" label="The order in Zotero"/>
+                </menupopup>
+            </menulist>
+        </hbox>
+        <checkbox preference="extensions.zotero-to-voyant.includeMetadata" label="Include authors, dates, tags and publication"/>
+        <checkbox preference="extensions.zotero-to-voyant.onePerItem" label="Use one file per item, so a PDF and its web snapshot aren’t counted twice"/>
+        <checkbox preference="extensions.zotero-to-voyant.reindexPartial" label="Read long PDFs in full first, if Zotero has only read part of them"/>
+    </groupbox>
+    <groupbox>
+        <label><html:h2>Remove from the text</html:h2></label>
+        <checkbox preference="extensions.zotero-to-voyant.clean.jstor" label="JSTOR cover pages and download notices"/>
+        <checkbox preference="extensions.zotero-to-voyant.clean.runningHeaders" label="Running headers and footers"/>
+        <checkbox preference="extensions.zotero-to-voyant.clean.pageNumbers" label="Lines that hold only a page number"/>
+        <checkbox preference="extensions.zotero-to-voyant.clean.dehyphenate" label="Hyphens that split a word across two lines"/>
+        <checkbox preference="extensions.zotero-to-voyant.clean.ligatures" label="Joined letters such as ﬁ and ﬂ (replaced with separate letters)"/>
+        <checkbox preference="extensions.zotero-to-voyant.clean.references" label="The reference list at the end"/>
+    </groupbox>
+</vbox>

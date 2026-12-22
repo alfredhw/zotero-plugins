@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero to Voyant",
+  "version": "1.2.0",
+  "description": "Send the cleaned text and metadata of Zotero items to Voyant Tools for text analysis",
+  "author": "Alfred Wallace",
+  "homepage_url": "https://github.com/alfredhw/zotero-plugins/tree/main/plugins/zotero-to-voyant",
+  "icons": {
+    "48": "icon.png",
+    "96": "icon@2x.png"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zotero-to-voyant@alfredhw.com",
+      "update_url": "https://raw.githubusercontent.com/alfredhw/zotero-plugins/main/updates.json",
+      "strict_min_version": "9.999",
+      "strict_max_version": "11.*"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<vbox id="dcf-prefs" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml">
+    <groupbox>
+        <label><html:h2>Data &amp; Code</html:h2></label>
+        <checkbox preference="extensions.data-code-finder.autoLookup"
+                  label="Look up data and code automatically when an item is selected"/>
+        <checkbox preference="extensions.data-code-finder.useScholix"
+                  label="Ask ScholeXplorer (OpenAIRE) for linked datasets and software"/>
+        <checkbox preference="extensions.data-code-finder.useHuggingFace"
+                  label="Check Hugging Face Papers for arXiv items"/>
+    </groupbox>
+    <groupbox>
+        <label><html:h2>Lookups</html:h2></label>
+        <hbox align="center">
+            <label value="Email for Crossref's polite pool (optional):"/>
+            <html:input type="text" preference="extensions.data-code-finder.crossrefMailto" style="width: 18em"/>
+        </hbox>
+        <hbox align="center">
+            <label value="Reuse saved results for (days):"/>
+            <html:input type="number" min="1" max="365" preference="extensions.data-code-finder.cacheDays" style="width: 5em"/>
+        </hbox>
+        <hbox>
+            <button id="dcf-clear-cache" label="Clear saved results"/>
+        </hbox>
+    </groupbox>
+</vbox>

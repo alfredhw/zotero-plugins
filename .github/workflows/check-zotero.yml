@@ -1,0 +1,26 @@
+name: Check new Zotero versions
+on:
+  schedule:
+    - cron: '23 11 * * 1'
+  workflow_dispatch:
+concurrency: main
+permissions:
+  contents: write
+  issues: write
+  pages: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/zotero-setup
+      - run: python3 tools/check_zotero.py
+      - run: tools/commit-site.sh "Record the latest Zotero test"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: test-results/

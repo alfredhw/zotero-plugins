@@ -1,0 +1,10 @@
+data-code-finder-header =
+    .label = Data & Code
+data-code-finder-sidenav =
+    .tooltiptext = Data & Code
+data-code-finder-refresh =
+    .tooltiptext = Look again
+data-code-finder-menu-items =
+    .label = Find Data & Code
+data-code-finder-menu-collection =
+    .label = Find Data & Code for These Items

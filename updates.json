@@ -1,0 +1,60 @@
+{
+  "addons": {
+    "zotero-timeline@alfredhw.com": {
+      "updates": [
+        {
+          "version": "2.1.1",
+          "update_link": "https://github.com/alfredhw/zotero-plugins/releases/download/zotero-timeline-v2.1.1/zotero-timeline-2.1.1.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.999",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    },
+    "zotero-concordance@alfredhw.com": {
+      "updates": [
+        {
+          "version": "1.1.0",
+          "update_link": "https://github.com/alfredhw/zotero-plugins/releases/download/zotero-concordance-v1.1.0/zotero-concordance-1.1.0.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.999",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    },
+    "zotero-to-voyant@alfredhw.com": {
+      "updates": [
+        {
+          "version": "1.2.0",
+          "update_link": "https://github.com/alfredhw/zotero-plugins/releases/download/zotero-to-voyant-v1.2.0/zotero-to-voyant-1.2.0.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.999",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    },
+    "data-code-finder@alfredhw.github.io": {
+      "updates": [
+        {
+          "version": "0.2.2",
+          "update_link": "https://github.com/alfredhw/zotero-plugins/releases/download/data-code-finder-v0.2.2/data-code-finder-0.2.2.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.999",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<!-- Development harness: loads the concordance page with a fake Zotero host and
+     a made-up corpus. Not included in the .xpi. Serve the content/ folder over
+     http (python3 -m http.server) and open test.html. -->
+<head>
+	<meta charset="utf-8">
+	<title>Concordance test harness</title>
+	<style>
+		html, body { margin: 0; height: 100%; }
+		iframe { border: 0; width: 100%; height: 100%; display: block; }
+		#log { position: fixed; bottom: 0; right: 0; background: #ffd; font: 11px monospace; padding: 4px 8px; max-width: 50%; }
+	</style>
+</head>
+<body>
+	<iframe id="frame" src="concordance.html"></iframe>
+	<div id="log"></div>
+	<script src="test-corpus.js"></script>
+	<script>
+		const log = (m) => { document.getElementById('log').textContent = m; console.log('[host] ' + m); };
+		const prefs = {};
+		let progress = null;
+		const host = {
+			mode: 'tab',
+			initialQuery: new URLSearchParams(location.search).get('q') || '',
+			getPrefs: () => Object.assign({}, prefs),
+			setPref: (k, v) => { prefs[k] = v; },
+			getProgress: () => JSON.stringify(progress),
+			async loadCorpus() {
+				const docs = window.makeTestCorpus();
+				for (let i = 0; i < docs.length; i += 7) {
+					progress = { done: i, total: docs.length, title: docs[i].title };
+					await new Promise((r) => setTimeout(r, 15));
+				}
+				return JSON.stringify({
+					source: { label: 'Collection: Computing and work (test)' },
+					itemCount: docs.length + 2,
+					docs,
+					skipped: [{ title: 'A Scanned Report', reason: 'no extractable text; perhaps a scan without OCR' },
+						{ title: 'Linked Web Page', reason: 'file is not on this computer' }],
+					reindexed: 1,
+					truncated: null,
+				});
+			},
+			openAt: (id, page) => log(`openAt(${id}, page ${page})`),
+			selectItem: (id) => log(`selectItem(${id})`),
+			useLibraryView: async () => log('useLibraryView()'),
+			describeLibraryView: () => JSON.stringify({ label: 'Labor history', count: 37 }),
+			describeSource: () => JSON.stringify({ kind: 'collections', label: 'Computing and work (test)', count: null }),
+			saveFile: async (o) => { log(`saveFile(${o.name}, ${o.text.length} chars)`); window.lastSaved = o; return true; },
+		};
+		document.getElementById('frame').addEventListener('load', () => {
+			document.getElementById('frame').contentWindow.ZConcordance.attach(host);
+		});
+	</script>
+</body>
+</html>

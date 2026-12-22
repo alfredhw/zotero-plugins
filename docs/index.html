@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zotero plugins by Alfred Wallace</title>
+<meta name="description" content="Four free plugins for Zotero: a timeline, a concordance, a link to Voyant Tools, and a finder for data and code.">
+<meta property="og:title" content="Zotero plugins by Alfred Wallace">
+<meta property="og:description" content="A timeline, a concordance, a link to Voyant Tools, and a finder for data and code.">
+<meta property="og:image" content="https://alfredhw.github.io/zotero-plugins/img/concordance.webp">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- tools/plugins.py feed fills in the download buttons, versions and test date. -->
+<main class="page">
+  <header class="neatline"><div class="inner">
+    <span class="label">Free plugins · <!--versions-->Zotero 10 and 11<!--/--></span>
+    <h1>Four ways to read a Zotero library</h1>
+    <p class="sub">Small tools I made for my own research, now ready for anyone who uses Zotero.</p>
+    <hr class="short-rule">
+    <div class="credit"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><polygon points="11,2 20,18 2,18" fill="none" stroke="#1b2731" stroke-width="1.8"/><circle cx="11" cy="12.7" r="2.2" fill="#086a76"/></svg><span class="label">Compiled by Alfred Wallace</span></div>
+  </div></header>
+
+  <div class="legend">
+    <span class="label">Key</span>
+    <dl>
+      <dt><a href="#timeline">Zotero Timeline</a></dt><dd>Your items, laid out by date.</dd>
+      <dt><a href="#concordance">Zotero Concordance</a></dt><dd>Every use of a word, in context and over time.</dd>
+      <dt><a href="#voyant">Zotero to Voyant</a></dt><dd>A collection, opened in Voyant Tools.</dd>
+      <dt><a href="#finder">Data &amp; Code Finder</a></dt><dd>The datasets and code behind a paper.</dd>
+    </dl>
+  </div>
+
+  <section id="install">
+    <h2>Installing a plugin</h2>
+    <ol>
+      <li>Press a <b>Download</b> button below and save the file. In Firefox, right-click the button and choose <b>Save Link As</b>, or Firefox will try to install the plugin in itself.</li>
+      <li>In Zotero, choose <b>Tools → Plugins</b>. Click the gear and choose <b>Install Plugin From File</b>.</li>
+      <li>Pick the file you saved, and agree to install it.</li>
+    </ol>
+    <p>Each plugin works on its own, so install only the ones you want. Zotero then keeps them up to date by itself.</p>
+  </section>
+
+  <section id="timeline">
+    <h2><span class="num">I</span>Zotero Timeline</h2>
+    <p>See a collection laid out in time. The timeline follows whatever your library is showing, and it understands dates like “c. 1305”, “375 BC” and “15th century”.</p>
+    <div class="get"><!--download zotero-timeline--><a class="button" href="https://github.com/alfredhw/zotero-plugins/releases/download/zotero-timeline-v2.1.1/zotero-timeline-2.1.1.xpi">Download Zotero Timeline</a> <span class="label">Version 2.1.1</span><!--/--></div>
+    <figure>
+      <span class="label">Plate I</span>
+      <img src="img/timeline.webp" width="1600" height="550" alt="A timeline of fourteen works from Llull in 1305 to Turing in 1950, colored by century" loading="lazy">
+      <figcaption>Fourteen works about thinking machines, colored by century.</figcaption>
+    </figure>
+    <div class="facts">
+      <div><h3>Opening it</h3><p>Choose <b>View → Timeline</b> for a tab, or <b>View → Show Timeline Under Items</b> to keep it below your list. You can also right-click items or a collection.</p></div>
+      <div><h3>What leaves your computer</h3><p>Nothing. It reads your library and draws the picture on your own computer.</p></div>
+    </div>
+    <p><a href="https://github.com/alfredhw/zotero-plugins/tree/main/plugins/zotero-timeline#readme">Full guide to Zotero Timeline</a></p>
+  </section>
+
+  <section id="concordance">
+    <h2><span class="num">II</span>Zotero Concordance</h2>
+    <p>Search the full text of a whole collection and read every hit in context, lined up on the word. The chart above the lines shows how often each word appears over time.</p>
+    <div class="get"><!--download zotero-concordance--><a class="button" href="https://github.com/alfredhw/zotero-plugins/releases/download/zotero-concordance-v1.1.0/zotero-concordance-1.1.0.xpi">Download Zotero Concordance</a> <span class="label">Version 1.1.0</span><!--/--></div>
+    <figure>
+      <span class="label">Plate II</span>
+      <img src="img/concordance.webp" width="1600" height="985" alt="Lines of text aligned on the words union, nation and world, under a chart of their frequency from 1789 to 1965" loading="lazy">
+      <figcaption>“Union”, “nation” and “world” in 45 inaugural addresses, 1789–1965. Click a line to open the PDF at that page.</figcaption>
+    </figure>
+    <div class="facts">
+      <div><h3>Opening it</h3><p>Right-click items or a collection and choose <b>Open in Concordance</b>, or choose <b>View → Concordance</b>. PDFs need searchable text, so run OCR on scans first.</p></div>
+      <div><h3>What leaves your computer</h3><p>Nothing. It uses the text Zotero has already taken from your files.</p></div>
+    </div>
+    <p><a href="https://github.com/alfredhw/zotero-plugins/tree/main/plugins/zotero-concordance#readme">Full guide to Zotero Concordance</a></p>
+  </section>
+
+  <section id="voyant">
+    <h2><span class="num">III</span>Zotero to Voyant</h2>
+    <p>Turn a selection of items into a corpus in <a href="https://voyant-tools.org/">Voyant Tools</a>, the free text-analysis site. The plugin sends clean text without running headers or reference lists, and puts the documents in date order.</p>
+    <div class="get"><!--download zotero-to-voyant--><a class="button" href="https://github.com/alfredhw/zotero-plugins/releases/download/zotero-to-voyant-v1.2.0/zotero-to-voyant-1.2.0.xpi">Download Zotero to Voyant</a> <span class="label">Version 1.2.0</span><!--/--></div>
+    <figure>
+      <span class="label">Plate III</span>
+      <img src="img/voyant.webp" width="1600" height="854" alt="The Voyant Tools site showing a word cloud, a reader, a trends chart, a summary and contexts for 45 documents" loading="lazy">
+      <figcaption>The same 45 addresses, opened in Voyant Tools.</figcaption>
+    </figure>
+    <div class="facts">
+      <div><h3>Opening it</h3><p>Select items, right-click, and choose <b>Send to Voyant Tools</b>. The corpus opens in your browser.</p></div>
+      <div><h3>What leaves your computer</h3><p><b>The text of the items you select</b>, with their titles, authors, dates and tags. It goes to voyant-tools.org, a public server I don’t run, and anyone with the link can open the corpus. The plugin asks before each upload.</p><p>Don’t send confidential texts, or licensed ones whose terms forbid it. You can use a Voyant server on your own computer instead.</p></div>
+    </div>
+    <p><a href="https://github.com/alfredhw/zotero-plugins/tree/main/plugins/zotero-to-voyant#readme">Full guide to Zotero to Voyant</a></p>
+  </section>
+
+  <section id="finder">
+    <h2><span class="num">IV</span>Data &amp; Code Finder</h2>
+    <p>Find the datasets and code behind a paper. It reads the paper for repository links and data statements, checks the public registries, and shows the evidence for each match. One click adds a dataset or code to your library, linked to the paper.</p>
+    <div class="get"><!--download data-code-finder--><a class="button" href="https://github.com/alfredhw/zotero-plugins/releases/download/data-code-finder-v0.2.2/data-code-finder-0.2.2.xpi">Download Data &amp; Code Finder</a> <span class="label">Version 0.2.2</span><!--/--></div>
+    <figure>
+      <span class="label">Plate IV</span>
+      <img src="img/finder.webp" width="1600" height="825" alt="A Zotero library with one article selected and a Data and Code section listing six datasets with the source of each link" loading="lazy">
+      <figcaption>Six datasets linked to one article, each labeled with where the link came from.</figcaption>
+    </figure>
+    <div class="facts">
+      <div><h3>Opening it</h3><p>Select an item and look for <b>Data &amp; Code</b> in the pane on the right. For many items at once, right-click them and choose <b>Find Data &amp; Code</b>.</p></div>
+      <div><h3>What leaves your computer</h3><p>DOIs and arXiv numbers, which go to DataCite, Crossref, ScholeXplorer and Hugging Face to look for links. If you ask for possible matches, the title goes to DataCite too. Adding a GitHub repository asks GitHub for its details. The paper’s text stays on your computer.</p></div>
+    </div>
+    <p><a href="https://github.com/alfredhw/zotero-plugins/tree/main/plugins/data-code-finder#readme">Full guide to Data &amp; Code Finder</a></p>
+  </section>
+
+  <section id="help">
+    <h2>When something goes wrong</h2>
+    <ul class="open">
+      <li><b>“Not compatible with this version of Zotero.”</b> Update Zotero with <b>Help → Check for Updates</b>. If Zotero has only just had a major update, give me a few days to test the plugins in it.</li>
+      <li><b>The menu item isn’t there.</b> Quit Zotero and open it again.</li>
+      <li><b>Anything else.</b> <a href="https://github.com/alfredhw/zotero-plugins/issues">Open an issue on GitHub</a> and tell me which plugin, which version of Zotero, and what you saw.</li>
+    </ul>
+    <p>The plugins are free and open source, under the <a href="https://github.com/alfredhw/zotero-plugins/blob/main/LICENSE">MIT license</a>. They come from me, not from the makers of Zotero or Voyant Tools.</p>
+  </section>
+
+  <footer>
+    <div class="credit"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><polygon points="11,2 20,18 2,18" fill="none" stroke="#1b2731" stroke-width="1.8"/><circle cx="11" cy="12.7" r="2.2" fill="#086a76"/></svg><span class="label">Alfred Wallace</span></div>
+    <span class="label"><!--checked-->Last tested in Zotero 11.0, 22 Dec 2026<!--/--></span>
+    <a class="label" href="https://github.com/alfredhw/zotero-plugins">Source code</a>
+  </footer>
+</main>
+</body>
+</html>
